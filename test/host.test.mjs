@@ -215,10 +215,11 @@ const ctx = {
 };
 apply(ctx);
 
-assert.deepEqual(registered.tools.map((t) => t.name).sort(), ['gate_summary', 'process_init', 'process_journal', 'process_status', 'process_uninstall']);
-assert.equal(registered.sections.length, 2);
+assert.deepEqual(registered.tools.map((t) => t.name).sort(), ['boost_init', 'boost_status', 'gate_summary', 'process_init', 'process_journal', 'process_status', 'process_uninstall']);
+assert.equal(registered.sections.length, 3);
 assert.equal(registered.sections[0].name, 'process-kit-wake');
 assert.equal(registered.sections[1].name, 'process-kit-hub');
+assert.equal(registered.sections[2].name, 'process-kit-boost');
 assert.equal(registered.providers.length, 1);
 assert.equal(registered.providers[0].name, 'process-kit-skills');
 

@@ -19,6 +19,7 @@
 - **文件状态机**：进度存在 `docs/process/**` 的 frontmatter 中。每轮唤醒调用 `process_status` 即可恢复上下文，不依赖聊天记录。
 - **研发流程看板**：对话头部的「研发流程」标签就在**轨迹旁边**，跟随当前会话。四步进度 / 模式 / 下一步 / journal 健康一屏看完；**核对件 / PRD / 设计 / 原型 / 报告等关键文档点击即可在面板内只读查看**；托管授权与人签分开显示，只读、不提供批准入口。
 - **协作 Hub（通过 MCP，可选）**：Hub 是独立项目；DSH 配好 Hub MCP 后，Agent 用 `mcp__collab__collab_*` 共享状态、设计产物和问题。**插件不内置 Hub HTTP 客户端，Hub 升级不需要同步插件。** 见 [docs/HUB.md](./docs/HUB.md)。
+- **Boost（完美主义模式，独立轨道，可选）**：人类明确说「用 Boost / 完美主义 / 全力完成」时，用不限 token 的深度调研、实现和评审把需求做到行业标准；不进入 Gate、不写 `docs/process`，只在 `docs/boost/<ID>/` 产出六件套。见 [docs/BOOST.md](./docs/BOOST.md)。
 - **Gate 前置依赖**：需求核对件可声明 `dependsOn: shop/FEAT-002@contract`；`process_status` / `gate_summary` 会带出清单，Gate 前用 Hub MCP 的 `collab_context` 读取前置 feature。READY / BLOCKED / UNKNOWN 只提供证据，不自动放行，仍由人签。
 - **Gate 门禁（三档）**：**全流程**在需求、方案、测试、验收四个点停；**开启托管**后只停需求确认和验收（方案/测试由你在需求确认时授权跳过，不是人签）；**走快速**只停需求确认。每次停等输出两段式摘要（✅ 已完成 / ❓ 待裁定）。
 - **防篡改 journal**：链式指纹（任意一行被改 / 删行 / 换行都能发现），读取侧重算并如实报红；状态位与批准来源都可事后核验。
@@ -46,7 +47,7 @@
 
 安装即生效；若界面没刷新，再重启客户端
 
-> **装不到最新版？不是安装故障。** pnpm 默认带 24 小时供应链保护（`minimumReleaseAge = 1440`）：发布不满 24 小时的版本不会被 `^范围` / `latest` 选中。**等 24 小时**，或**钉确切版本**（`dsh-process-kit@0.15.0`，显式钉版本按设计绕开该策略）；不建议把 `minimumReleaseAge` 置 0（等于关掉这道保护）。
+> **装不到最新版？不是安装故障。** pnpm 默认带 24 小时供应链保护（`minimumReleaseAge = 1440`）：发布不满 24 小时的版本不会被 `^范围` / `latest` 选中。**等 24 小时**，或**钉确切版本**（`dsh-process-kit@0.16.0`，显式钉版本按设计绕开该策略）；不建议把 `minimumReleaseAge` 置 0（等于关掉这道保护）。
 
 ## 快速开始
 
@@ -57,6 +58,7 @@
 4. 按流程推进；跟主控说：**走快速**（只确认需求）/ **开启托管**（确认需求后只在验收停）/ **走全流程**（四个点都停）。内部字段由主控写，不用记；第一个包可先走快速
 5. 对话标签「研发流程」（轨迹旁边）打开只读看板：四步进度 / 模式 / 下一步 / journal 健康
 6. 多人协作（可选）：服务器跑 `dsh-collab-hub`，DSH 里配置 Hub MCP（`/mcp` 或 stdio）；之后用 `mcp__collab__collab_context` / `collab_publish` / `collab_status` 协作
+7. 需要做到行业标准时（可选）：明说「用 Boost 做 X」；`boost_init` 只创建 `docs/boost/<ID>/`，不走 Gate，也不影响现有流程
 ```
 
 `process_init` 生成：`docs/process/`（总纲、调度手册、`PROJECT.md`、模板）、`docs/process/.process-kit.json`（卸载清单：创建过什么 + 哈希，供精确清理）、`scripts/process/`（门禁与 journal 脚本）、`AGENTS.md`（仅在缺失时创建，绝不改写；`agents: false` 可跳过）。

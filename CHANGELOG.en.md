@@ -2,6 +2,22 @@
 
 This file answers two things: **what changed and what you will notice**. Each release starts with an overview, then lists the actual changes; internal implementation details stay out.
 
+## 0.16.0
+
+**Overview**: adds the independent Boost (perfectionist) track without changing the existing process or Gates.
+
+### Added
+
+- **`boost_init` / `boost_status`**: create `docs/boost/<ID>/` with six files (Brief / Standards / Research / Design / Evidence / Delivery) and read checklist progress.
+- **Independent**: no `docs/process`, PRD, journal or Gate state; not part of `process_status`; starts only when the human explicitly asks for Boost / perfectionist / full-throttle work.
+- **Standards priority**: law/compliance/security/privacy > industry/domain > project architecture/contracts > engineering common sense > taste; deviations must be recorded.
+- **Hard boundaries**: deploy, release, production data deletion and paid/external commitments remain human actions; never pretend a Gate was approved.
+- **Docs**: add `docs/BOOST.md` / `docs/BOOST.en.md`.
+
+### Compatibility
+
+- `process_*`, Gates, the process scaffold, role skills and existing repositories are unchanged; Boost is fully opt-in.
+
 ## 0.15.0
 
 **Overview**: ⑫ now reads `RELEASE.journal.jsonl`, so release regression no longer produces a fixed false red.

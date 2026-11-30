@@ -2,6 +2,22 @@
 
 这个文件只回答两件事：**改了什么、你会感受到什么**。每个版本先一段概览，再列实际变化；内部实现细节不在这里展开。
 
+## 0.16.0
+
+**概览**：新增 Boost（完美主义）独立轨道，不改动原有流程与 Gate。
+
+### 新增
+
+- **`boost_init` / `boost_status`**：在 `docs/boost/<ID>/` 创建六件套（Brief / Standards / Research / Design / Evidence / Delivery），只读查看 checklist 进度。
+- **独立**：不写 `docs/process`、不产生 PRD/journal/Gate 状态、不参与 `process_status`；仅在人类明确要求 Boost / 完美主义 / 全力完成 时启动。
+- **标准优先**：法律/合规/安全/隐私 > 行业/领域 > 项目架构/契约 > 工程常识 > 审美；偏差必须记录。
+- **硬边界**：部署、发布、删除生产数据、付费/对外承诺仍由人执行；不冒充 Gate 批准。
+- **文档**：新增 `docs/BOOST.md` / `docs/BOOST.en.md`。
+
+### 兼容
+
+- `process_*`、Gate、流程骨架、角色技能与现有仓库行为不变；Boost 完全 opt-in。
+
 ## 0.15.0
 
 **概览**：⑫ 采信 `RELEASE.journal.jsonl`，发布回归期不再固定报假红。

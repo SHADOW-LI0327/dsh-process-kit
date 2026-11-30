@@ -277,6 +277,7 @@ function runGate(cwd, script, args = [], env = {}) {
 		['README.md', 'README.en.md'],
 		['CHANGELOG.md', 'CHANGELOG.en.md'],
 		['docs/HUB.md', 'docs/HUB.en.md'],
+		['docs/BOOST.md', 'docs/BOOST.en.md'],
 		['docs/CONFIGURATION.md', 'docs/CONFIGURATION.en.md'],
 		['docs/CONTRACT.md', 'docs/CONTRACT.en.md'],
 		['docs/DESIGN.md', 'docs/DESIGN.en.md'],
