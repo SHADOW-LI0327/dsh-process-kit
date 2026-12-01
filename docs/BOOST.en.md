@@ -5,7 +5,7 @@ It starts only when the human explicitly asks for Boost / perfectionist / full-t
 
 ## What it solves
 
-The normal process answers "what do we ship this round"; Boost asks "what does this look like at industry standard".
+The normal process answers "what do we ship this round"; Boost asks "what does this look like at industry standard". But it completes the **user-visible functionality first**; security and tests are acceptance criteria, not a substitute for features.
 
 - It does not stop at a minimum viable result;
 - It does not treat "it runs" as "it is done";
@@ -35,7 +35,7 @@ Higher priority wins; record deviations instead of pretending a standard is met.
 
 ## Lifecycle
 
-1. **Intake**: original request, success definition, hard boundaries;
+1. **Intake**: original request, success definition, hard boundaries; split functionality into FEATURES.md vertical slices;
 2. **Standards**: applicable standards, mandatory items, allowed omissions;
 3. **Research**: industry practice, competitors, failures, constraints;
 4. **Design**: at least two options and the tradeoff;
@@ -44,13 +44,14 @@ Higher priority wins; record deviations instead of pretending a standard is met.
 7. **Review**: code / security / logic / UAT rounds until no P0/P1;
 8. **Deliver**: delivery packet; the human merges / ships.
 
-There are no human Gates; internal checks are automatic but are not approvals.
+There are no human Gates; internal checks are automatic but are not approvals. Immediately after starting, persist the objective with `create_goal` (no round cap); a chat turn ending is not a checkpoint, so continue across rounds and never ask “shall I continue?”.
 
 ## Layout
 
 ```text
 docs/boost/<ID>/
 ├── BRIEF.md       # original request + success definition + hard boundaries
+├── FEATURES.md    # user-visible slices and end-to-end status
 ├── STANDARDS.md   # standards checklist and deviations
 ├── RESEARCH.md    # industry / competitors / failures
 ├── DESIGN.md      # options and tradeoffs
@@ -61,7 +62,7 @@ docs/boost/<ID>/
 ## Tools
 
 ```text
-boost_init({ id, requirement, title? })  # create the six files; never touches docs/process
+boost_init({ id, requirement, title? })  # create the seven files; never touches docs/process
 boost_status({ id })                     # read-only progress
 ```
 
@@ -78,10 +79,12 @@ Boost may research and implement autonomously, but these remain human actions:
 ## Stop conditions
 
 - the standards checklist is green;
-- two consecutive review rounds add no P0/P1;
-- no new high-value improvement;
-- the time / iteration cap is reached;
+- adversarial review no longer finds new P0/P1 (not "enough rounds", but until there are no new findings);
+- the highest goal is met and there is no new high-value improvement;
+- the human stops it;
 - a hard boundary is hit — stop and ask.
+
+By default there is **no token or round cap**; a round count is not completion — the goal is. Do not pause at internal checkpoints; only a hard boundary or the human stops the loop.
 
 ## When not to use it
 

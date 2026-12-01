@@ -8,10 +8,13 @@
 
 ### 新增
 
-- **`boost_init` / `boost_status`**：在 `docs/boost/<ID>/` 创建六件套（Brief / Standards / Research / Design / Evidence / Delivery），只读查看 checklist 进度。
+- **`boost_init` / `boost_status`**：在 `docs/boost/<ID>/` 创建七件套（Brief / Features / Standards / Research / Design / Evidence / Delivery），只读查看 checklist 进度。
 - **独立**：不写 `docs/process`、不产生 PRD/journal/Gate 状态、不参与 `process_status`；仅在人类明确要求 Boost / 完美主义 / 全力完成 时启动。
 - **标准优先**：法律/合规/安全/隐私 > 行业/领域 > 项目架构/契约 > 工程常识 > 审美；偏差必须记录。
 - **硬边界**：部署、发布、删除生产数据、付费/对外承诺仍由人执行；不冒充 Gate 批准。
+- **默认不设 token / 轮次上限**：以标准清单全绿和对抗式评审不再新增 P0/P1 为收口条件，不以轮次当完成标准。
+- **功能优先**：FEATURES.md 把用户可见功能切成纵切片，每片必须 API/UI/测试/文档端到端完成；安全/a11y/性能是完成条件，不是替代功能。
+- **自动循环**：boost_init 后用 `create_goal` 持久化目标；聊天轮次结束不是检查点，跨轮次继续推进，不等待“是否继续”的确认。
 - **文档**：新增 `docs/BOOST.md` / `docs/BOOST.en.md`。
 
 ### 兼容

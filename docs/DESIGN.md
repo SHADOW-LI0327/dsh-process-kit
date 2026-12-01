@@ -10,7 +10,7 @@
 dsh-process-kit/
 ├── lib/index.js          5 个流程工具 + 2 个独立 Boost 工具 + 角色技能 + 状态 API + 常驻提醒（Hub 走 MCP）
 ├── lib/boost.mjs         Boost 独立轨道：docs/boost/** 初始化与状态（不参与 Gate）
-├── boost/                Boost 六件套模板（BRIEF / STANDARDS / RESEARCH / DESIGN / EVIDENCE / DELIVERY）
+├── boost/                Boost 七件套模板（BRIEF / FEATURES / STANDARDS / RESEARCH / DESIGN / EVIDENCE / DELIVERY）
 ├── client.js             同包 Web 看板：conversation.view 视图标签（无构建）
 ├── skills/               10 个通用角色技能（打包，rank 600）
 ├── scaffold/             流程骨架：装到目标仓库 docs/process/**

@@ -8,10 +8,13 @@ This file answers two things: **what changed and what you will notice**. Each re
 
 ### Added
 
-- **`boost_init` / `boost_status`**: create `docs/boost/<ID>/` with six files (Brief / Standards / Research / Design / Evidence / Delivery) and read checklist progress.
+- **`boost_init` / `boost_status`**: create `docs/boost/<ID>/` with seven files (Brief / Features / Standards / Research / Design / Evidence / Delivery) and read checklist progress.
 - **Independent**: no `docs/process`, PRD, journal or Gate state; not part of `process_status`; starts only when the human explicitly asks for Boost / perfectionist / full-throttle work.
 - **Standards priority**: law/compliance/security/privacy > industry/domain > project architecture/contracts > engineering common sense > taste; deviations must be recorded.
 - **Hard boundaries**: deploy, release, production data deletion and paid/external commitments remain human actions; never pretend a Gate was approved.
+- **No token or round cap by default**: completion is the standards checklist going green and adversarial review finding no new P0/P1, not a round count.
+- **Feature-first**: FEATURES.md splits user-visible functionality into vertical slices; each slice must finish API/UI/tests/docs end-to-end. Security/a11y/performance are acceptance criteria, not a substitute for features.
+- **Autonomous loop**: after boost_init, persist the objective with `create_goal`; a turn ending is not a checkpoint, so keep advancing across goal rounds without asking for permission to continue.
 - **Docs**: add `docs/BOOST.md` / `docs/BOOST.en.md`.
 
 ### Compatibility
