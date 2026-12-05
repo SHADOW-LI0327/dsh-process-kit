@@ -6,6 +6,10 @@
 
 如果你只想让 AI 尽快出代码，这套东西会显得啰嗦。如果你需要在两周后回答“这版为什么能发”，它省的是这个时间。
 
+## GATED
+
+GATED 是这套流程的简称：门禁驱动、验收测试先行、测试角色分离、证据导向、设计冻结（Gate-driven, Acceptance-Test-first, Evidence-based, Design-frozen Development）。设计在 Gate1 冻结，test 先写红，dev 再实现，test 独立复跑，最后由人签字。
+
 ## 它管什么
 
 - 每个需求包在 `docs/process/` 下有一份需求核对件、PRD、journal 和产物记录。

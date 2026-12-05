@@ -6,6 +6,10 @@ It does not write code for you, and it is not a "make the model smarter" layer. 
 
 If you only want code as fast as possible, this will feel heavy. If you need to answer "why did this version ship" two weeks later, it saves you that afternoon.
 
+## GATED
+
+GATED is the short name for this process: Gate-driven, Acceptance-Test-first, Evidence-based, Design-frozen Development. Design is frozen at Gate1, test writes red first, dev implements, test independently re-runs, and a human signs at the end.
+
 ## What it covers
 
 - Each requirement package has a check, PRD, journal and artifact record under `docs/process/`.
