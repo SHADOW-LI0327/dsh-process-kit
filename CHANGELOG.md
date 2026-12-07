@@ -14,6 +14,7 @@
 - **硬边界**：部署、发布、删除生产数据、付费/对外承诺仍由人执行；不冒充 Gate 批准。
 - **默认不设 token / 轮次上限**：以标准清单全绿和对抗式评审不再新增 P0/P1 为收口条件，不以轮次当完成标准。
 - **功能优先**：FEATURES.md 把用户可见功能切成纵切片，每片必须 API/UI/测试/文档端到端完成；安全/a11y/性能是完成条件，不是替代功能。
+- **Hub outbox**：`process_journal` 把待同步事件写入 `docs/process/.hub-outbox.jsonl`；Gate 摘要显示 pending 条数；由 Hub CLI `collab sync --outbox` 幂等消费，插件不内置 Hub 客户端。
 - **自动循环**：boost_init 后用 `create_goal` 持久化目标；聊天轮次结束不是检查点，跨轮次继续推进，不等待“是否继续”的确认。
 - **文档**：新增 `docs/BOOST.md` / `docs/BOOST.en.md`。
 

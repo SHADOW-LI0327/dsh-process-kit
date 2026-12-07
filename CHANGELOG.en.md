@@ -14,6 +14,7 @@ This file answers two things: **what changed and what you will notice**. Each re
 - **Hard boundaries**: deploy, release, production data deletion and paid/external commitments remain human actions; never pretend a Gate was approved.
 - **No token or round cap by default**: completion is the standards checklist going green and adversarial review finding no new P0/P1, not a round count.
 - **Feature-first**: FEATURES.md splits user-visible functionality into vertical slices; each slice must finish API/UI/tests/docs end-to-end. Security/a11y/performance are acceptance criteria, not a substitute for features.
+- **Hub outbox**: `process_journal` writes pending events to `docs/process/.hub-outbox.jsonl`; the Gate summary shows pending count; the Hub CLI `collab sync --outbox` consumes them idempotently, without embedding a Hub client in the plugin.
 - **Autonomous loop**: after boost_init, persist the objective with `create_goal`; a turn ending is not a checkpoint, so keep advancing across goal rounds without asking for permission to continue.
 - **Docs**: add `docs/BOOST.md` / `docs/BOOST.en.md`.
 

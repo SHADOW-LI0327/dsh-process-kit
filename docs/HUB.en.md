@@ -72,13 +72,31 @@ dependsOn: shop/FEAT-002@contract, shop/FEAT-003@done
 - `READY` / `BLOCKED` / `UNKNOWN` is evidence only; it never auto-passes the Gate, and UNKNOWN is not ready;
 - the human still signs.
 
-## 4. Archive / delete
+## 4. Local outbox and sync
+
+After a successful `process_journal` append, if the repository has `docs/process/.hub.json` (at least `featureId`), the plugin also writes a pending event to `docs/process/.hub-outbox.jsonl`. A Hub outage does not fail the journal; the event stays local.
+
+The Gate summary reports:
+
+```text
+❓ Hub sync: N local event(s) are still pending
+```
+
+The Hub CLI drains the queue; the plugin does not grow a Hub client:
+
+```bash
+collab sync --outbox docs/process/.hub-outbox.jsonl
+```
+
+The `eventId` is `process-kit:<package>:<journal-line-hash>`. The Hub deduplicates by `eventId`, so a replay does not create a second event. Synced events leave the outbox; failures stay.
+
+## 5. Archive / delete
 
 - The Hub supports project / feature **archive / restore** (`collab project archive` / MCP `collab_project_archive`);
 - there is no hard delete; archived features are read-only and keep their data;
 - archive operations live in the Hub CLI / MCP, not in this plugin.
 
-## 5. Related projects
+## 6. Related projects
 
 - Hub service: [dsh-collab-hub](https://github.com/SHADOW-LI0327/dsh-collab-hub)
 - API catalog: `GET /api`; OpenAPI: `GET /api/openapi.json`; MCP: `POST /mcp`

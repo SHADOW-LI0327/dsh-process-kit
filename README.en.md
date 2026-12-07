@@ -35,6 +35,8 @@ The Hub is a separate project: [dsh-collab-hub](https://github.com/SHADOW-LI0327
 
 Once the Hub MCP server is configured, tools look like `mcp__collab__collab_context`. Read the context before starting, publish status or artifacts after a milestone, leave a question when blocked, and write a handoff before stopping. The Hub's `GET /api` is the source for endpoints and tools; setup is in [docs/HUB.en.md](docs/HUB.en.md).
 
+process_journal writes local pending events to `docs/process/.hub-outbox.jsonl`; the Gate summary shows how many are unsent. Run `collab sync --outbox docs/process/.hub-outbox.jsonl` so the Hub consumes them idempotently by eventId.
+
 A check can declare `dependsOn: shop/FEAT-002@contract`. Before a Gate, read the prerequisite feature with the Hub MCP `collab_context`. READY / BLOCKED / UNKNOWN is evidence only. It does not approve the Gate; a human still signs.
 
 ## Boost

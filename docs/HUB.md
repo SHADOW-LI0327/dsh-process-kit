@@ -72,13 +72,31 @@ dependsOn: shop/FEAT-002@contract, shop/FEAT-003@done
 - `READY` / `BLOCKED` / `UNKNOWN` 只是证据，**不自动放行**；UNKNOWN 不得说成 ready；
 - 最终仍由人签。
 
-## 4. 归档 / 删除
+## 4. 本地 outbox 与同步
+
+`process_journal` 追加成功后，如果仓库有 `docs/process/.hub.json`（至少含 `featureId`），会同时往 `docs/process/.hub-outbox.jsonl` 写一条待同步事件。Hub 不可达时 journal 仍成功，事件留在本地。
+
+Gate 摘要会提示：
+
+```text
+❓ Hub 同步：本地还有 N 条未推送事件
+```
+
+同步由 Hub CLI 做，不把 Hub 客户端塞进插件：
+
+```bash
+collab sync --outbox docs/process/.hub-outbox.jsonl
+```
+
+`eventId` 由 `process-kit:<包ID>:<journal行哈希>` 生成；Hub 按 `eventId` 幂等去重，重跑不会重复写事件。成功的事件会从 outbox 移除，失败的原样保留。
+
+## 5. 归档 / 删除
 
 - Hub 支持项目 / feature 的 **归档 / 恢复**（`collab project archive` / MCP `collab_project_archive`）；
 - 没有硬删除；归档后 feature 只读，数据保留；
 - 归档操作在 Hub CLI / MCP 完成，不在本插件里。
 
-## 5. 相关项目
+## 6. 相关项目
 
 - Hub 服务：[dsh-collab-hub](https://github.com/SHADOW-LI0327/dsh-collab-hub)
 - API 目录：`GET /api`；OpenAPI：`GET /api/openapi.json`；MCP：`POST /mcp`

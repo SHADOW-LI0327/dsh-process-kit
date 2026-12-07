@@ -30,7 +30,9 @@
   },
   "main": "lib/index.js",
   "exports": {
-    ".": { "default": "./lib/index.js" },
+    ".": {
+      "default": "./lib/index.js"
+    },
     "./client": "./client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
@@ -51,7 +53,7 @@
     "CONTRIBUTING.md"
   ],
   "scripts": {
-    "test": "node test/host.test.mjs && node test/skill-registry.test.mjs && node test/scripts.test.mjs && node test/boost.test.mjs && node test/i18n.test.mjs"
+    "test": "node test/host.test.mjs && node test/hub-outbox.test.mjs && node test/skill-registry.test.mjs && node test/scripts.test.mjs && node test/boost.test.mjs && node test/i18n.test.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/dsh": ">=0.1.7-rc.2 <0.3.0"
@@ -60,15 +62,26 @@
     "access": "public"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
-    "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-conversation"] },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
     "catalog": {
       "category": "workflow",
       "summary": {
         "zh": "通用单人开发流程框架（中文 / 英文双语）：文件状态机 + Gate 必停 + 角色分离。自带 10 个角色 subagent（含按需领域专家）、双语流程骨架、门禁脚本与 process_init 初始化工具。",
         "en": "A bilingual (zh / en) file-driven development-process framework for one person plus AI: file state machine, human-signed gates, and role separation. Bundles 10 role subagents (including on-demand domain experts), bilingual scaffolds, gate scripts, and the process_init bootstrapper."
       },
-      "capabilities": ["fs", "skill"]
+      "capabilities": [
+        "fs",
+        "skill"
+      ]
     }
   }
 }

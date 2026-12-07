@@ -35,6 +35,8 @@ Hub 是独立项目：[dsh-collab-hub](https://github.com/SHADOW-LI0327/dsh-coll
 
 在 DSH 里配好 Hub MCP 后，工具名类似 `mcp__collab__collab_context`。开工前读一次上下文，阶段完成后发布状态或产物，卡住了留问题，收工写 handoff。具体配置和工具清单看 Hub 的 `GET /api`，或者 [docs/HUB.md](docs/HUB.md)。
 
+process_journal 会往 `docs/process/.hub-outbox.jsonl` 记本地待同步事件；Gate 摘要会显示还有多少条没推。运行 `collab sync --outbox docs/process/.hub-outbox.jsonl` 让 Hub 按 eventId 幂等消费。
+
 需求核对件可以写 `dependsOn: shop/FEAT-002@contract`。Gate 前用 Hub MCP 的 `collab_context` 读前置 feature，READY / BLOCKED / UNKNOWN 只是证据，不自动放行，最后仍由人签。
 
 ## Boost
