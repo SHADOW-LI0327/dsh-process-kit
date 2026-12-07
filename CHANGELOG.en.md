@@ -2,6 +2,14 @@
 
 This file answers two things: **what changed and what you will notice**. Each release starts with an overview, then lists the actual changes; internal implementation details stay out.
 
+## 0.16.1
+
+**Overview**: multi-session concurrency fix for the Hub outbox.
+
+### Fixed
+
+- **Cross-process outbox lock**: `process_journal` enqueue and Hub CLI sync share `docs/process/.hub-outbox.jsonl.lock`, so concurrent sessions cannot overwrite pending events; the Hub still deduplicates by `eventId`.
+
 ## 0.16.0
 
 **Overview**: adds the independent Boost (perfectionist) track without changing the existing process or Gates.

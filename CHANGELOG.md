@@ -2,6 +2,14 @@
 
 这个文件只回答两件事：**改了什么、你会感受到什么**。每个版本先一段概览，再列实际变化；内部实现细节不在这里展开。
 
+## 0.16.1
+
+**概览**：Hub outbox 的多会话并发修正。
+
+### 修复
+
+- **outbox 跨进程锁**：`process_journal` 入队和 Hub CLI 同步共用 `docs/process/.hub-outbox.jsonl.lock`，并发会话不会互相覆盖 pending 事件；Hub 仍按 `eventId` 幂等去重。
+
 ## 0.16.0
 
 **概览**：新增 Boost（完美主义）独立轨道，不改动原有流程与 Gate。
