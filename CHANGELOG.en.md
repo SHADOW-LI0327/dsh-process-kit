@@ -2,6 +2,16 @@
 
 This file answers two things: **what changed and what you will notice**. Each release starts with an overview, then lists the actual changes; internal implementation details stay out.
 
+## 0.16.4
+
+**Overview**: Boost adds user experience; feature, design and UX are accepted together.
+
+### Changed
+
+- FEATURES slices must state a user-visible result; STANDARDS has a UX row; EVIDENCE checks task completion, feedback, empty/error/loading states, keyboard and mobile.
+- The lifecycle adds a UX step; stop conditions require feature, UX and design standards plus functional tests.
+- Code, security and logic reviews stay outside Boost and remain in the release regression three-piece.
+
 ## 0.16.3
 
 **Overview**: Boost is scoped to functionality and design; code, security and logic reviews are not part of it.

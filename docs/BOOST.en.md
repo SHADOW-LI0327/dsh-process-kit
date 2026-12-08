@@ -22,10 +22,11 @@ Boost does not write a PRD, journal or status bit, and does not change the proce
 From high to low:
 
 1. Feature and interaction
-2. Design and visual quality
-3. Industry and domain standards
-4. Project architecture, contracts and existing conventions
-5. General engineering common sense: runnable, testable, docs in sync
+2. User experience: feedback, empty/error/loading states, keyboard/mobile
+3. Design and visual quality
+4. Industry and domain standards
+5. Project architecture, contracts and existing conventions
+6. General engineering common sense: runnable, testable, docs in sync
 
 Higher priority wins. Record deviations instead of pretending a standard is met.
 
@@ -34,10 +35,11 @@ Higher priority wins. Record deviations instead of pretending a standard is met.
 1. Intake: original request, success definition, hard boundaries; split the work into FEATURES.md slices.
 2. Standards: applicable standards, mandatory items, acceptable omissions.
 3. Research: industry practice, competitors, failures, constraints.
-4. Design: at least two options and the tradeoff.
-5. Build: implementation, tests, docs.
-6. Verify: main path, empty/error/permission states, state transitions and key viewports.
-7. Deliver: the delivery packet goes to the human for merge or release; code/security/logic reviews happen in release regression.
+4. UX: user journey, feedback, empty/error/loading states, keyboard and mobile.
+5. Design: at least two options and the tradeoff.
+6. Build: implementation, tests, docs.
+7. Verify: main path, empty/error/permission states, state transitions, key viewports and task completion.
+8. Deliver: the delivery packet goes to the human for merge or release; code/security/logic reviews happen in release regression.
 
 There are no human Gates. Internal checks are automatic, but they are not approvals. Start by persisting the objective with `create_goal`, with no round cap. A turn ending is not a checkpoint: keep going across rounds and never ask "shall I continue".
 
@@ -74,7 +76,7 @@ Boost may research and implement on its own, but these remain human actions:
 ## Stop conditions
 
 - the standards checklist is green;
-- feature slices and design standards are green and functional tests pass;
+- feature slices, UX and design standards are green, and functional + UX checks pass;
 - the highest goal is met and there is no new high-value improvement;
 - the human stops it;
 - a hard boundary is hit, so stop and ask.
