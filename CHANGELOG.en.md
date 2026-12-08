@@ -2,6 +2,15 @@
 
 This file answers two things: **what changed and what you will notice**. Each release starts with an overview, then lists the actual changes; internal implementation details stay out.
 
+## 0.16.2
+
+**Overview**: Boost FEATURES now contains user-visible functionality only; security, tests and CI are no longer treated as feature slices.
+
+### Fixed
+
+- The `boost/FEATURES.md` template requires each slice to state what the user can do or see. Security, tests, CI and accessibility are completion criteria under each slice, recorded in STANDARDS / EVIDENCE.
+- The Boost prompt now says: if you cannot state a user-visible result, rewrite FEATURES before building.
+
 ## 0.16.1
 
 **Overview**: multi-session concurrency fix for the Hub outbox.

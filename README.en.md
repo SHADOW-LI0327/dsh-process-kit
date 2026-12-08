@@ -85,7 +85,7 @@ It usually takes effect immediately. Restart DSH if the UI does not refresh.
 pnpm enforces a 24-hour supply-chain delay by default. A fresh release may not resolve; wait a day or pin an exact version:
 
 ```bash
-dsh-process-kit@0.16.1
+dsh-process-kit@0.16.2
 ```
 
 Do not set `minimumReleaseAge` to 0 just to skip this.

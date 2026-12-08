@@ -85,7 +85,7 @@ dependsOn: shop/FEAT-002@contract, shop/FEAT-003@done
 pnpm 默认有 24 小时供应链保护。刚发布的版本可能装不到，等一天，或者钉确切版本：
 
 ```bash
-dsh-process-kit@0.16.1
+dsh-process-kit@0.16.2
 ```
 
 不建议把 `minimumReleaseAge` 直接设为 0。

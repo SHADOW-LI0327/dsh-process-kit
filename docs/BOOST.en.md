@@ -6,7 +6,7 @@ Boost is an independent track. It does not enter `docs/process/**`, does not cre
 
 The normal process answers "what do we ship this round". Boost answers "what does this look like at industry standard".
 
-The user-visible feature comes first. Security and tests are completion criteria, not a substitute for the feature. Boost does not stop at "it runs", and it does not skip research, tests or reviews to save tokens. It still has a standards checklist, hard boundaries and stop conditions, so it does not expand forever.
+The user-visible feature comes first. Every FEATURES slice needs a sentence saying what the user can do or see; security, tests, CI and accessibility are completion criteria, not slices. If you cannot write the user-visible result, rewrite FEATURES before building. Boost does not stop at "it runs", and it does not skip research, tests or reviews to save tokens. It still has a standards checklist, hard boundaries and stop conditions, so it does not expand forever.
 
 ## Independence
 
