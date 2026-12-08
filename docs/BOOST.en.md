@@ -4,9 +4,9 @@ Boost is an independent track. It does not enter `docs/process/**`, does not cre
 
 ## What it solves
 
-The normal process answers "what do we ship this round". Boost answers "what does this look like at industry standard".
+The normal process answers "what do we ship this round". Boost answers "what should this feature or this design look like".
 
-The user-visible feature comes first. Every FEATURES slice needs a sentence saying what the user can do or see; security, tests, CI and accessibility are completion criteria, not slices. If you cannot write the user-visible result, rewrite FEATURES before building. Boost does not stop at "it runs", and it does not skip research, tests or reviews to save tokens. It still has a standards checklist, hard boundaries and stop conditions, so it does not expand forever.
+Boost owns functionality and design. Every FEATURES slice needs a sentence saying what the user can do or see. Code review, security review and logic review are not part of Boost; the release regression three-piece handles them. Boost does not stop at "it runs", and it does not skip research or functional tests to save tokens. It still has a standards checklist, hard boundaries and stop conditions, so it does not expand forever.
 
 ## Independence
 
@@ -21,11 +21,11 @@ Boost does not write a PRD, journal or status bit, and does not change the proce
 
 From high to low:
 
-1. Law, compliance, security and privacy
-2. Industry and domain standards
-3. Project architecture, contracts and existing conventions
-4. General engineering common sense: tests, observability, rollback, maintainability
-5. User preference and taste
+1. Feature and interaction
+2. Design and visual quality
+3. Industry and domain standards
+4. Project architecture, contracts and existing conventions
+5. General engineering common sense: runnable, testable, docs in sync
 
 Higher priority wins. Record deviations instead of pretending a standard is met.
 
@@ -36,9 +36,8 @@ Higher priority wins. Record deviations instead of pretending a standard is met.
 3. Research: industry practice, competitors, failures, constraints.
 4. Design: at least two options and the tradeoff.
 5. Build: implementation, tests, docs.
-6. Harden: security, performance, accessibility, observability, rollback.
-7. Review: code, security, logic and UAT rounds until there are no new P0/P1.
-8. Deliver: the delivery packet goes to the human for merge or release.
+6. Verify: main path, empty/error/permission states, state transitions and key viewports.
+7. Deliver: the delivery packet goes to the human for merge or release; code/security/logic reviews happen in release regression.
 
 There are no human Gates. Internal checks are automatic, but they are not approvals. Start by persisting the objective with `create_goal`, with no round cap. A turn ending is not a checkpoint: keep going across rounds and never ask "shall I continue".
 
@@ -51,7 +50,7 @@ docs/boost/<ID>/
 ├── STANDARDS.md   # standards checklist and deviations
 ├── RESEARCH.md    # industry / competitors / failures
 ├── DESIGN.md      # options and tradeoffs
-├── EVIDENCE.md    # tests / reviews / hardening evidence
+├── EVIDENCE.md    # functional tests / design acceptance / docs
 └── DELIVERY.md    # delivery, risks, rollback, what the human must do
 ```
 
@@ -75,7 +74,7 @@ Boost may research and implement on its own, but these remain human actions:
 ## Stop conditions
 
 - the standards checklist is green;
-- adversarial review finds no new P0/P1, not "enough rounds" but until there are no new findings;
+- feature slices and design standards are green and functional tests pass;
 - the highest goal is met and there is no new high-value improvement;
 - the human stops it;
 - a hard boundary is hit, so stop and ask.

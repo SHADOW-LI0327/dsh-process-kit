@@ -2,6 +2,15 @@
 
 This file answers two things: **what changed and what you will notice**. Each release starts with an overview, then lists the actual changes; internal implementation details stay out.
 
+## 0.16.3
+
+**Overview**: Boost is scoped to functionality and design; code, security and logic reviews are not part of it.
+
+### Changed
+
+- Boost STANDARDS / EVIDENCE cover feature, interaction, design, industry, project contracts and engineering common sense only. Code, security and logic reviews belong to the release regression three-piece; Boost does not repeat them.
+- Stop conditions are now "feature slices and design standards are green, functional tests pass"; Boost no longer requires its own adversarial review.
+
 ## 0.16.2
 
 **Overview**: Boost FEATURES now contains user-visible functionality only; security, tests and CI are no longer treated as feature slices.
