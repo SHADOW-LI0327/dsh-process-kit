@@ -2,6 +2,18 @@
 
 This file answers two things: **what changed and what you will notice**. Each release starts with an overview, then lists the actual changes; internal implementation details stay out.
 
+## 0.17.0
+
+**Overview**: Boost is repositioned as an independent track for **functionality, design and user experience**, not a catch-all industry-standard hardening pass.
+
+### Changed
+
+- FEATURES contains user-visible functionality only; every slice states what the user can do or see.
+- STANDARDS / EVIDENCE cover feature, interaction, UX, design, industry, project contracts and engineering common sense.
+- Code, security and logic reviews move out of Boost and stay in the release regression three-piece.
+- The lifecycle adds a UX step; stop conditions require feature slices, UX, design standards and functional tests.
+- No token or round cap; after `create_goal`, keep going across rounds and never treat a chat turn as a checkpoint.
+
 ## 0.16.4
 
 **Overview**: Boost adds user experience; feature, design and UX are accepted together.
